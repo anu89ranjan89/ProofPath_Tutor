@@ -1,71 +1,49 @@
-# ProofPath — Diagnostic Multilingual AI Tutor & Mastery Proof Studio
+<p align="center">
+  <img src="./docs/banner.svg" alt="ProofPath — Diagnostic AI Tutor & Mastery Proof Studio" width="100%" />
+</p>
 
-> **HomeoHackathon · Problem Statement C3: A Tutor for Every Learner**  
-> *"The best way to learn has always been a great personal tutor, and almost nobody has one. An AI tutor can find exactly where a learner is stuck, explain it in their language and at their level, and keep going until they understand. We want learning apps that prove people actually learned, not apps that only keep them busy."*
+Most AI tutors are polite answer machines. You ask a question, they print five paragraphs, you nod along, and ten minutes later you still miss the problem on your own.
 
-ProofPath replaces passive "click Next" lessons with a **Diagnostic → Socratic Repair → 3-Part Mastery Proof Gate** learning loop, paired with **live interactive mental-model labs**, **confidence calibration tracking**, and **verifiable Mastery Receipts**.
+**ProofPath** flips that loop for **HomeoHackathon Track C3 (A Tutor for Every Learner)**:
 
----
-
-## Why ProofPath Stands Out
-
-1. **Pinpoints the Exact Misconception First (Diagnostic Traps)**  
-   Instead of dumping a generic textbook summary, every concept opens with a targeted diagnostic question designed to expose the #1 flawed mental model (e.g., *recursion = flat loop*, *base-rate neglect*, *WHERE killing LEFT JOIN NULL rows*, *additive percentages*, *learning-rate overshooting*).
-2. **Your Language & Depth — Live Mid-Session**  
-   Switch dynamically between **English**, **हिन्दी (Hindi)**, **Hinglish**, **தமிழ் (Tamil)**, and **Español**, plus **Intuitive (Everyday Analogy)**, **Practical (Step-by-Step)**, and **Rigorous (First-Principles)** — or click **Shift Explanation (`Analogy` / `Step Trace` / `First-Principles`)** whenever a concept still feels fuzzy.
-3. **Interactive Mental-Model Labs (Right-Rail Workbench)**  
-   Every built-in path includes a live tactile simulator alongside the tutor:
-   - **Recursion & Call Stacks:** Live Call-Stack Frame Memory stacker (`n <= 0` safe vs `n == 0` StackOverflow crash).
-   - **Bayes' Theorem & Base Rates:** 1,000-Person Prevalence & False-Positive Frequency Lab.
-   - **SQL Joins & GROUP BY Logic:** Interactive `WHERE` vs `ON` clause row-survival simulator.
-   - **Compound Growth & Real Returns:** Asymmetric Shock (`-50%` then `+50%` = `-25%`) visualizer.
-   - **Gradient Descent & Learning Rates:** Live SVG Loss Valley parabola stepper showing convergence vs overshooting divergence.
-4. **Confidence Calibration Detector (Dunning-Kruger Catcher)**  
-   Learners set a quick **Confidence %** before answering. ProofPath detects **"High-Confidence Illusions"** (90% sure on a misconception) vs **"Underconfident Mastery"** and logs the calibration verdict directly onto the Mastery Receipt.
-5. **3-Part Mastery Proof Gate (Proof Over Busywork)**  
-   Next concepts remain locked until the learner passes **all three** rigorous checks:
-   - **Feynman Teach-Back:** Explain cause-and-effect in plain words.
-   - **Novel Transfer Challenge:** Solve an unseen numerical/code scenario.
-   - **Spot the Flaw:** Diagnose why a plausible-sounding claim breaks on edge cases.
-   Passing unlocks the next Concept Node and issues a **Verified Mastery Receipt** (downloadable `.md` report + printable certificate).
-6. **Works Out-of-the-Box + Upgrades to Live Gemini 4 Hydrogen**  
-   Ships with a deterministic **Offline Smart Demo Engine** (zero API key needed for judges to test immediately) and seamlessly upgrades to **Google Gemini (`gemini-4-hydrogen` via `@google/genai` Interactions API)**, **OpenAI**, or **Groq** — including live AI-generated curricula for **any custom topic**.
+1. **Find where you are actually stuck** — every unit opens with a diagnostic trap designed to trigger the most common mental-model bug before explaining anything.
+2. **Repair in your language and depth** — switch mid-session between English, हिन्दी, Hinglish, தமிழ், and Español, change explanation depth (`Intuitive`, `Practical`, `Rigorous`), or hit `Analogy` / `Step Trace` / `First-Principles` if a step still feels fuzzy.
+3. **Prove you learned before moving on** — the next concept stays locked until you pass a 3-part Mastery Proof Gate (`Teach-Back`, `Novel Transfer`, and `Spot-the-Flaw`) and earn a receipt comparing your baseline score and stated confidence against your verified score.
 
 ---
 
-## Architecture
+## Inside the Repository (File Map)
 
-```
-React + Vite Studio UI (Risograph Field-Notebook Aesthetic)
-  ├── Left Rail: Concept Mastery Graph + Unlock Gates
-  ├── Center: Diagnostic Socratic Tutor + Voice Input/TTS + Confidence Dial + Reframe Chips
-  └── Right Rail: Interactive ConceptLab + Core Invariants + Verified Mastery Receipts
-          │
-          ▼  REST API (/api/session/start, /api/tutor/turn, /api/proof/evaluate)
-Express + TypeScript Backend
-  ├── tutorService.ts   (Session state, calibration scoring, unlock progression, receipt issuer)
-  ├── llmProvider.ts    (Google Gemini 4 Hydrogen Interactions API / OpenAI / Groq / Demo)
-  ├── demoEngine.ts     (Multilingual diagnostic & rubric engine for zero-key instant demos)
-  └── subjects.ts       (5 rich multi-node curricula + dynamic custom-topic builder)
-```
+<p align="center">
+  <img src="./docs/file-map.svg" alt="ProofPath repository file map with multicolor arrows" width="100%" />
+</p>
 
 ---
 
-## Quick Start
+## What Happens in a Typical Session
+
+| Step | What most learning apps do | What ProofPath does |
+| --- | --- | --- |
+| **Start** | Opens with a generic summary or video | Asks a trap question (e.g., *"99% accurate test on a 1-in-1,000 disease — what are the real odds?"*) |
+| **Stuck point** | Gives the final answer immediately | Flags the exact flaw (`base-rate neglect`) and records a calibration warning if you were 90% sure |
+| **Practice** | Multiple-choice busywork | Live interactive lab on the right rail (Call-Stack memory, 1,000-person Bayes grid, SQL `WHERE` vs `ON` filter, Compound shock bars, Gradient Descent parabola) |
+| **Completion** | "Lesson complete!" | Locked behind **Feynman Teach-Back + Novel Transfer + Spot-the-Flaw**; shallow 1-line answers are rejected |
+| **Output** | Streak counter | Exportable `.md` Mastery Receipt + printable certificate with `Baseline → Verified` delta |
+
+---
+
+## Run Locally
 
 ```bash
-# 1. Install dependencies
 npm install
-
-# 2. (Optional) Configure live LLM key in .env
-cp .env.example .env
-# Add GEMINI_API_KEY=... (or paste it inside the UI "Engine / Key" modal)
-
-# 3. Run full-stack dev mode (API on :3001 + Vite UI on :5173)
 npm run dev
 ```
 
-### Verification & Production Build
+- Frontend runs on `http://localhost:5173` and proxies API calls to Express on `http://localhost:3001`.
+- Works out of the box in **Offline Smart Demo** mode with zero API keys so anyone cloning the repo can test the full flow immediately.
+- To enable live LLM tutoring and custom-topic path generation, copy `.env.example` to `.env` and add a `GEMINI_API_KEY` (uses `@google/genai` with `gemini-4-hydrogen`), `OPENAI_API_KEY`, or `GROQ_API_KEY` — or paste a key directly inside the **Engine / Key** modal in the header.
+
+### Production Build & Tests
 
 ```bash
 npm run typecheck
@@ -76,9 +54,10 @@ npm start
 
 ---
 
-## 2-Minute Judge Demo Script
+## Quick 90-Second Demo Walkthrough
 
-1. Open the app and select **Recursion & Call Stacks** (or switch topbar language to **Hinglish / हिन्दी**).
-2. Click the wrong diagnostic option (*"It prints forever in an infinite loop using the same memory"*) with **Confidence 90%** → watch ProofPath flag a **High-Confidence Illusion** and pinpoint the exact stack-frame misconception.
-3. Click **Buggy: n == 0 (-1)** in the **Call-Stack Memory Lab** on the right to see stack frames pile up into `STACK OVERFLOW`.
-4. Answer the follow-up Socratic question, then open the **3-Step Mastery Proof Gate**, test a shallow 2-word answer (rejected!), then submit a full reasoned proof → earn your **Verified Mastery Receipt** and unlock **Node 2: Stack Frames & Unwinding**.
+1. On the landing screen, test the **5-Second Diagnostic Trap** on the hero or inspect the tilted sample Mastery Receipt on the right.
+2. Click **Recursion & Call Stacks** (try switching the language dropdown to **Hinglish** or **हिन्दी**).
+3. Pick the wrong intuition (*"It prints forever in an infinite loop using the same memory"*) with Confidence at `80%+` — ProofPath catches the **high-confidence illusion** and maps the stack-frame misconception in a Before/After diff card.
+4. Click **Buggy: n == 0 (-1)** inside the right-rail **Call-Stack Memory** lab to watch frames overflow.
+5. Answer the follow-up Socratic check, open **Open Proof Gate**, test a short 2-word answer (rejected), then click **Sample Mastery Fill** or write your own proof to unlock Node 2 and generate your receipt.

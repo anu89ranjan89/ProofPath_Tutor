@@ -6,7 +6,6 @@ import {
   BookOpen,
   BrainCircuit,
   CheckCircle2,
-  Compass,
   Download,
   Globe,
   Layers,
@@ -101,6 +100,7 @@ export default function App() {
   const [voiceReadAloud, setVoiceReadAloud] = useState(false);
   const [listening, setListening] = useState(false);
   const [confidence, setConfidence] = useState(75);
+  const [teaserPick, setTeaserPick] = useState<"none" | "wrong" | "right">("none");
 
   const chatEndRef = useRef<HTMLDivElement | null>(null);
   const recognitionRef = useRef<SpeechRecognitionLike | null>(null);
@@ -413,47 +413,91 @@ export default function App() {
       {!session ? (
         <main className="landing">
           <div className="landing-inner">
-            <div className="hero">
-              <div className="hero-pill">
-                <Sparkles size={13} /> HomeoHackathon · Problem Statement C3: A Tutor for Every Learner
-              </div>
-              <h1>
-                Find where you&apos;re <em>stuck</em>.
-                <br />
-                Prove you actually learned.
-              </h1>
-              <p>
-                Most learning apps reward clicking &ldquo;Next.&rdquo; ProofPath diagnoses your exact
-                misconception first, adapts to your language and level until it clicks, and unlocks
-                the next concept only after you pass a 3-part Mastery Proof.
-              </p>
+            <div className="hero-split">
+              <div className="hero">
+                <div className="hero-pill">
+                  <Sparkles size={13} /> HomeoHackathon · Track C3 · A Tutor for Every Learner
+                </div>
+                <h1>
+                  Stop reading explanations.
+                  <br />
+                  Start <em>proving</em> it clicked.
+                </h1>
+                <p>
+                  Most study apps reward passive &ldquo;Next&rdquo; clicks. ProofPath opens with a
+                  diagnostic trap to pinpoint your exact misconception, adapts in English, हिन्दी,
+                  Hinglish, தமிழ், or Español, and locks the next unit until you pass a 3-part
+                  Mastery Proof.
+                </p>
 
-              <div className="pillars">
-                <div className="pillar-card">
-                  <strong>
-                    <Compass size={15} color="var(--coral)" /> 1. Pinpoint Where You&apos;re Stuck
-                  </strong>
-                  <span>
-                    Starts with a targeted diagnostic trap instead of a generic lecture, surfacing the exact flawed mental model.
-                  </span>
+                <div className="ledger-strip">
+                  <span><strong>01</strong> Spot Stuck Point</span>
+                  <span className="ledger-arrow">→</span>
+                  <span><strong>02</strong> Interactive Lab + Socratic Repair</span>
+                  <span className="ledger-arrow">→</span>
+                  <span><strong>03</strong> 3-Part Proof &amp; Receipt</span>
                 </div>
-                <div className="pillar-card">
-                  <strong>
-                    <Globe size={15} color="var(--accent)" /> 2. Your Language &amp; Level
-                  </strong>
-                  <span>
-                    Switch live between English, हिन्दी, Hinglish, தமிழ், and Español — plus Intuitive, Practical, or Rigorous depth.
-                  </span>
-                </div>
-                <div className="pillar-card">
-                  <strong>
-                    <ShieldCheck size={15} color="var(--emerald)" /> 3. Proof Over Busywork
-                  </strong>
-                  <span>
-                    Pass Teach-Back, Novel Transfer, and Spot-the-Flaw to earn a verified Mastery Receipt with baseline-to-proven delta.
-                  </span>
+
+                <div className="teaser-box">
+                  <div className="teaser-q">
+                    <strong>5-Second Diagnostic Trap:</strong> A test is 99% accurate for a 1-in-1,000
+                    condition. You test positive. Real odds you have it?
+                  </div>
+                  <div className="teaser-actions">
+                    <button
+                      type="button"
+                      className={`btn btn-xs ${teaserPick === "wrong" ? "btn-signal" : ""}`}
+                      onClick={() => setTeaserPick("wrong")}
+                    >
+                      99% sure
+                    </button>
+                    <button
+                      type="button"
+                      className={`btn btn-xs ${teaserPick === "right" ? "btn-cobalt" : ""}`}
+                      onClick={() => setTeaserPick("right")}
+                    >
+                      About 9%
+                    </button>
+                  </div>
+                  {teaserPick === "wrong" && (
+                    <div className="teaser-result trap">
+                      ✗ Classic Base-Rate Trap! Out of 1,000 people, 10 healthy people also flag
+                      false-positive. Pick <strong>Bayes&apos; Theorem</strong> below to explore why.
+                    </div>
+                  )}
+                  {teaserPick === "right" && (
+                    <div className="teaser-result ok">
+                      ✓ Sharp! 1 true positive vs ~10 false alarms = ~9%. Try the{" "}
+                      <strong>1,000-Person Lab</strong> inside Bayes&apos; Theorem below.
+                    </div>
+                  )}
                 </div>
               </div>
+
+              <aside className="hero-specimen" aria-label="Sample verified mastery receipt">
+                <div className="specimen-stamp">PROVEN ✓</div>
+                <div className="specimen-kicker">SAMPLE MASTERY RECEIPT · #PROOF-8F2A</div>
+                <h3>Base Case &amp; Termination</h3>
+                <div className="specimen-diff">
+                  <div><span>✗ Before:</span> Thought recursion reuses one loop frame (90% sure)</div>
+                  <div><span>✓ After:</span> Verified stack frames + negative step termination</div>
+                </div>
+                <div className="specimen-delta">
+                  <span>Baseline 25/100</span>
+                  <strong>→ 88/100 (+63 pts)</strong>
+                </div>
+                <div className="receipt-scores" style={{ marginBottom: 0 }}>
+                  <div className="receipt-stat">
+                    <strong>88</strong>Teach
+                  </div>
+                  <div className="receipt-stat">
+                    <strong>86</strong>Transfer
+                  </div>
+                  <div className="receipt-stat">
+                    <strong>90</strong>Flaw
+                  </div>
+                </div>
+              </aside>
             </div>
 
             {errorMsg && (
@@ -462,26 +506,30 @@ export default function App() {
               </div>
             )}
 
-            <h2 style={{ fontSize: 15, color: "var(--text-muted)", marginBottom: 12 }}>
-              Choose a Diagnostic Learning Path
-            </h2>
+            <div className="section-head">
+              <h2>Pick a Diagnostic Track</h2>
+              <span>5 Interactive Labs · Any Custom Topic</span>
+            </div>
 
             <div className="subjects-grid">
-              {subjects.map((subj) => (
+              {subjects.map((subj, idx) => (
                 <button
                   key={subj.id}
-                  className="subject-card"
+                  className={`subject-card tone-${idx % 5}`}
                   onClick={() => startSession(subj.id)}
                   disabled={sending}
                 >
                   <div>
-                    <div className="subject-cat">{subj.category}</div>
+                    <div className="subject-top-row">
+                      <span className="subject-cat">{subj.category}</span>
+                      <span className="subject-num">0{idx + 1}</span>
+                    </div>
                     <h3>{subj.title}</h3>
                     <p>{subj.tagline}</p>
                   </div>
                   <div className="subject-meta">
                     <span>{subj.nodes.length} Mastery Gates · ~{subj.estimatedMinutes}m</span>
-                    <ArrowRight size={15} color="var(--accent)" />
+                    <ArrowRight size={15} color="var(--ink)" />
                   </div>
                 </button>
               ))}
@@ -547,8 +595,8 @@ export default function App() {
                 </div>
               </div>
 
-              <div className="node-list">
-                {session.nodes.map((node) => {
+              <div className="node-list connected-path">
+                {session.nodes.map((node, idx) => {
                   const isActive = node.id === activeNode?.id;
                   return (
                     <button
@@ -559,6 +607,9 @@ export default function App() {
                       onClick={() => handleSelectConcept(node)}
                       disabled={node.status === "locked"}
                     >
+                      <span className={`path-dot dot-${node.status}`}>
+                        {node.status === "proven" ? "✓" : `0${idx + 1}`}
+                      </span>
                       <div className="node-top">
                         <span className={`status-chip status-${node.status}`}>
                           {node.status === "locked" && <Lock size={10} />}
@@ -566,7 +617,7 @@ export default function App() {
                           {node.status === "stuck" && <AlertCircle size={10} />}
                           {STATUS_LABELS[node.status]}
                         </span>
-                        <span style={{ fontSize: 11, color: "var(--text-muted)" }}>
+                        <span style={{ fontSize: 11, fontFamily: "var(--font-mono)", color: "var(--text-muted)" }}>
                           {node.masteryScore}/100
                         </span>
                       </div>
@@ -798,14 +849,18 @@ export default function App() {
                         activeNode.diagnosedMisconception.resolved ? "resolved" : ""
                       }`}
                     >
-                      <strong style={{ display: "block", marginBottom: 4 }}>
+                      <strong style={{ display: "block", marginBottom: 6 }}>
                         {activeNode.diagnosedMisconception.resolved
-                          ? "✓ Misconception Repaired"
+                          ? "✓ Mental-Model Shift Verified"
                           : "⚠ Diagnosed Stuck Point"}
                       </strong>
-                      <div>{activeNode.diagnosedMisconception.label}</div>
-                      <div style={{ marginTop: 4, opacity: 0.85, fontSize: 12 }}>
+                      <div className="diff-line diff-old">
+                        <span>✗ Assumed:</span> {activeNode.diagnosedMisconception.label} —{" "}
                         {activeNode.diagnosedMisconception.explanation}
+                      </div>
+                      <div className="diff-line diff-new">
+                        <span>{activeNode.diagnosedMisconception.resolved ? "✓ Repaired:" : "→ Target Rule:"}</span>{" "}
+                        {activeNode.invariants[0]}
                       </div>
                     </div>
                   )}
@@ -842,7 +897,8 @@ export default function App() {
               ) : (
                 session.receipts.map((r) => (
                   <div key={r.receiptId} className="receipt-card">
-                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                    <div className="receipt-stamp">PROVEN</div>
+                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingRight: 62 }}>
                       <strong style={{ fontSize: 13 }}>{r.conceptTitle}</strong>
                       <span className="badge badge-live">+{r.delta} pts</span>
                     </div>
