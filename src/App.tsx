@@ -416,7 +416,7 @@ export default function App() {
             <div className="hero-split">
               <div className="hero">
                 <div className="hero-pill">
-                  <Sparkles size={13} /> HomeoHackathon · Track C3 · A Tutor for Every Learner
+                  <Sparkles size={13} /> HomingoHackathon · Track C3 · A Tutor for Every Learner
                 </div>
                 <h1>
                   Stop reading explanations.
