@@ -4,13 +4,16 @@
 
 Most AI tutors are polite answer machines. You ask a question, they print five paragraphs, you nod along, and ten minutes later you still miss the problem on your own.
 
-**ProofPath** flips that loop for **HomeoHackathon Track C3 (A Tutor for Every Learner)**:
+**ProofPath** flips that loop for **HomingoHackathon Track C3 (A Tutor for Every Learner)**:
 
 1. **Find where you are actually stuck** — every unit opens with a diagnostic trap designed to trigger the most common mental-model bug before explaining anything.
 2. **Repair in your language and depth** — switch mid-session between English, हिन्दी, Hinglish, தமிழ், and Español, change explanation depth (`Intuitive`, `Practical`, `Rigorous`), or hit `Analogy` / `Step Trace` / `First-Principles` if a step still feels fuzzy.
 3. **Prove you learned before moving on** — the next concept stays locked until you pass a 3-part Mastery Proof Gate (`Teach-Back`, `Novel Transfer`, and `Spot-the-Flaw`) and earn a receipt comparing your baseline score and stated confidence against your verified score.
 
 ---
+
+##Demo 
+
 
 ## Inside the Repository (File Map)
 
