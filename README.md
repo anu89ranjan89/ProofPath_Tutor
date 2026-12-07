@@ -1,7 +1,3 @@
-<p align="center">
-  <img src="./docs/banner.svg" alt="ProofPath — Diagnostic AI Tutor & Mastery Proof Studio" width="100%" />
-</p>
-
 Most AI tutors are polite answer machines. You ask a question, they print five paragraphs, you nod along, and ten minutes later you still miss the problem on your own.
 
 **ProofPath** flips that loop for **HomingoHackathon Track C3 (A Tutor for Every Learner)**:
