@@ -60,3 +60,7 @@ npm start
 3. Pick the wrong intuition (*"It prints forever in an infinite loop using the same memory"*) with Confidence at `80%+` — ProofPath catches the **high-confidence illusion** and maps the stack-frame misconception in a Before/After diff card.
 4. Click **Buggy: n == 0 (-1)** inside the right-rail **Call-Stack Memory** lab to watch frames overflow.
 5. Answer the follow-up Socratic check, open **Open Proof Gate**, test a short 2-word answer (rejected), then click **Sample Mastery Fill** or write your own proof to unlock Node 2 and generate your receipt.
+
+
+
+## Team Members: Arpan Gupta & Anupriya Ranjan
