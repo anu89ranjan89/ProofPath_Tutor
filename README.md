@@ -63,4 +63,4 @@ npm start
 
 
 
-## Team Members: Arpan Gupta & Anupriya Ranjan
+### Team Members: Arpan Gupta & Anupriya Ranjan
